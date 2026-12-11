@@ -1,0 +1,24 @@
+=== volc-waf-shield bench Fri Dec 11 10:02:06 CST 2026 host=arm64 java=openjdk version "19.0.2" 2023-01-17 ===
+RESULT mode=mixed threads=64 sec=12 total=76579 rps=6382 ok=76579 injected=23238 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S0       mode=off    rate=0    traffic=mixed   | inj=23238/76579 rule=0 rate=0 wafP99=0µs
+RESULT mode=mixed threads=64 sec=12 total=206162 rps=17180 ok=2560 injected=412 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S1       mode=legacy rate=200  traffic=mixed   | inj=412/206162 rule=39585 rate=164017 wafP99=50µs
+RESULT mode=mixed threads=64 sec=12 total=97347 rps=8112 ok=78485 injected=13042 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S2       mode=legacy rate=0    traffic=mixed   | inj=13042/97347 rule=18862 rate=0 wafP99=50µs
+RESULT mode=mixed threads=64 sec=12 total=117368 rps=9781 ok=64435 injected=0 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S3       mode=fixed  rate=0    traffic=mixed   | inj=0/117368 rule=52933 rate=0 wafP99=100µs
+RESULT mode=normal threads=64 sec=12 total=83949 rps=6996 ok=83949 injected=0 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S4       mode=off    rate=0    traffic=normal  | inj=0/83949 rule=0 rate=0 wafP99=0µs
+RESULT mode=bypass threads=64 sec=12 total=82830 rps=6903 ok=82830 injected=41459 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S5       mode=legacy rate=0    traffic=bypass  | inj=41459/82830 rule=0 rate=0 wafP99=50µs
+RESULT mode=bypass threads=64 sec=12 total=199235 rps=16603 ok=0 injected=0 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S6       mode=fixed  rate=0    traffic=bypass  | inj=0/199236 rule=199236 rate=0 wafP99=0µs
+RESULT mode=book threads=64 sec=12 total=78454 rps=6538 ok=78454 injected=0 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S7       mode=legacy rate=0    traffic=book    | inj=0/78454 rule=0 rate=0 wafP99=50µs
+RESULT mode=book threads=64 sec=12 total=80777 rps=6731 ok=71768 injected=0 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S8       mode=fixed  rate=0    traffic=book    | inj=0/80777 rule=9009 rate=0 wafP99=150µs
+RESULT mode=spoof threads=64 sec=12 total=165273 rps=13773 ok=54904 injected=54904 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S9       mode=legacy rate=100  traffic=spoof   | inj=54904/165273 rule=110369 rate=0 wafP99=100µs
+RESULT mode=spoof threads=64 sec=12 total=249773 rps=20814 ok=0 injected=0 p50=Exception in thread "main" java.util.IllegalFormatConversionException: f != java.lang.Long
+CASE S10      mode=fixed  rate=100  traffic=spoof   | inj=0/249773 rule=1281 rate=248492 wafP99=0µs
+=== done, log=logs/bench-20261211-100206.txt ===

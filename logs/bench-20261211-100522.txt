@@ -1,0 +1,32 @@
+=== volc-waf-shield bench Fri Dec 11 10:05:22 CST 2026 host=arm64 java=openjdk version "19.0.2" 2023-01-17 ===
+RESULT mode=mixed threads=64 sec=12 total=86087 rps=7174 ok=86087 injected=25720 p50=7ms p95=13ms p99=24ms max=194ms codes={200:86087}
+CASE S0       mode=off    rate=0    traffic=mixed   | inj=25720/86087 rule=0 rate=0 wafP99=0µs
+RESULT mode=mixed threads=64 sec=12 total=235777 rps=19648 ok=2563 injected=441 p50=2ms p95=5ms p99=11ms max=158ms codes={403:44769,200:2563,429:188445}
+CASE S1       mode=legacy rate=200  traffic=mixed   | inj=441/235777 rule=44769 rate=188445 wafP99=50µs
+RESULT mode=mixed threads=64 sec=12 total=104676 rps=8723 ok=84833 injected=14051 p50=7ms p95=12ms p99=25ms max=158ms codes={403:19843,200:84833}
+CASE S2       mode=legacy rate=0    traffic=mixed   | inj=14051/104676 rule=19843 rate=0 wafP99=50µs
+RESULT mode=mixed threads=64 sec=12 total=137964 rps=11497 ok=75894 injected=0 p50=6ms p95=12ms p99=23ms max=252ms codes={403:62070,200:75894}
+CASE S3       mode=fixed  rate=0    traffic=mixed   | inj=0/137964 rule=62070 rate=0 wafP99=50µs
+RESULT mode=mixed threads=64 sec=12 total=139910 rps=11659 ok=77051 injected=0 p50=6ms p95=11ms p99=20ms max=169ms codes={403:62859,200:77051}
+CASE S4       mode=tuned  rate=0    traffic=mixed   | inj=0/139910 rule=62859 rate=0 wafP99=50µs
+RESULT mode=normal threads=64 sec=12 total=86528 rps=7211 ok=86528 injected=0 p50=7ms p95=13ms p99=23ms max=188ms codes={200:86528}
+CASE S5       mode=off    rate=0    traffic=normal  | inj=0/86528 rule=0 rate=0 wafP99=0µs
+RESULT mode=normal threads=64 sec=12 total=84483 rps=7040 ok=84483 injected=0 p50=7ms p95=14ms p99=29ms max=157ms codes={200:84483}
+CASE S6       mode=fixed  rate=0    traffic=normal  | inj=0/84483 rule=0 rate=0 wafP99=50µs
+RESULT mode=bypass threads=64 sec=12 total=82214 rps=6851 ok=82214 injected=41251 p50=7ms p95=14ms p99=31ms max=215ms codes={200:82214}
+CASE S7       mode=legacy rate=0    traffic=bypass  | inj=41251/82214 rule=0 rate=0 wafP99=100µs
+RESULT mode=bypass threads=64 sec=12 total=246341 rps=20528 ok=0 injected=0 p50=2ms p95=5ms p99=10ms max=85ms codes={403:246341}
+CASE S8       mode=fixed  rate=0    traffic=bypass  | inj=0/246341 rule=246341 rate=0 wafP99=0µs
+RESULT mode=book threads=64 sec=12 total=79818 rps=6652 ok=79818 injected=0 p50=7ms p95=17ms p99=30ms max=165ms codes={200:79818}
+CASE S9       mode=legacy rate=0    traffic=book    | inj=0/79818 rule=0 rate=0 wafP99=100µs
+RESULT mode=book threads=64 sec=12 total=91610 rps=7634 ok=81403 injected=0 p50=7ms p95=14ms p99=26ms max=152ms codes={403:10207,200:81403}
+CASE S10      mode=fixed  rate=0    traffic=book    | inj=0/91610 rule=10207 rate=0 wafP99=100µs
+RESULT mode=book threads=64 sec=12 total=80628 rps=6719 ok=80628 injected=0 p50=8ms p95=14ms p99=29ms max=143ms codes={200:80628}
+CASE S11      mode=tuned  rate=0    traffic=book    | inj=0/80628 rule=0 rate=0 wafP99=150µs
+RESULT mode=bypass threads=64 sec=12 total=251759 rps=20980 ok=0 injected=0 p50=2ms p95=4ms p99=9ms max=74ms codes={403:251759}
+CASE S12      mode=tuned  rate=0    traffic=bypass  | inj=0/251759 rule=251759 rate=0 wafP99=0µs
+RESULT mode=spoof threads=64 sec=12 total=170944 rps=14245 ok=57005 injected=57005 p50=2ms p95=10ms p99=18ms max=161ms codes={403:113939,200:57005}
+CASE S13      mode=legacy rate=100  traffic=spoof   | inj=57005/170944 rule=113939 rate=0 wafP99=100µs
+RESULT mode=spoof threads=64 sec=12 total=255526 rps=21294 ok=0 injected=0 p50=2ms p95=4ms p99=8ms max=83ms codes={403:1281,429:254245}
+CASE S14      mode=fixed  rate=100  traffic=spoof   | inj=0/255526 rule=1281 rate=254245 wafP99=0µs
+=== done, log=logs/bench-20261211-100522.txt ===
